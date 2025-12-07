@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #d9f5dd, #b8e6c2, #d0f0da);
+      background-size: 300% 300%;
+      animation: bgMove 12s ease infinite;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card {
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      width: 90%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+      animation: fadeIn 1.3s ease, float 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    footer {
+      background: rgba(0,0,0,0.65);
+      color: white;
+      margin-top: 30px;
+      padding: 12px;
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="text-white p-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h2>Smart Waste Management Dashboard</h2>
+    <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+  </div>
+</header>
+
+<div class="glass-card">
+  <h3 class="text-center mb-4">Waste Reports Overview</h3>
+<div class="mb-3 text-end">
+  <a href="/delete_resolved" class="btn btn-danger btn-sm">
+    Delete All Resolved Reports
+  </a>
+</div>
+
+  <table class="table table-bordered table-hover bg-white bg-opacity-50">
+    <thead class="table-success">
+      <tr>
+        <th>ID</th>
+        <th>Location</th>
+        <th>Type</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Resolve</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for r in reports %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.location }}</td>
+        <td>{{ r.waste_type }}</td>
+        <td>{{ r.priority }}</td>
+        <td>{{ r.status }}</td>
+
+        <td>
+          {% if r.status != "Resolved" %}
+          <form action="/resolve/{{ r.id }}" method="POST">
+            <button class="btn btn-sm btn-success">Mark Resolved</button>
+          </form>
+          {% else %}
+          <span class="text-success fw-bold">Completed ✔</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+
+<footer class="text-center">
+  © 2025 Smart Waste Management Tracker
+</footer>
+
+</body>
+</html>
